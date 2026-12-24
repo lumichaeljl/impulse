@@ -15,17 +15,18 @@ export default function Navbar() {
   const location = useLocation();
 
   return (
-    <nav className="bg-navy text-white">
-      <div className="max-w-6xl mx-auto px-4 py-4">
+    <nav className="sticky top-0 z-20 border-b border-border bg-white text-navy">
+      <div className="max-w-6xl mx-auto px-5 py-2">
         <div className="flex items-center justify-between">
           <Link to="/">
-            <img src="/logowtext.png" alt="Houston Impulse Tennis" className="h-20 w-auto" />
+            <img src="/logowtext.png" alt="Houston Impulse Tennis" className="-ml-5 h-16 w-auto" />
           </Link>
 
           <button
             className="md:hidden p-2"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isOpen ? (
@@ -36,14 +37,17 @@ export default function Navbar() {
             </svg>
           </button>
 
-          <div className="hidden md:flex gap-6">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`hover:text-tennis-green transition-colors ${
-                  location.pathname === link.path ? 'text-tennis-green' : ''
-                }`}
+                aria-current={location.pathname === link.path ? 'page' : undefined}
+                className={
+                  link.path === '/contact'
+                    ? 'btn-ball px-5 py-2'
+                    : 'border-b-2 border-transparent py-1 font-medium transition-colors hover:border-ball-dark aria-[current=page]:border-navy'
+                }
               >
                 {link.label}
               </Link>
@@ -58,9 +62,8 @@ export default function Navbar() {
                 key={link.path}
                 to={link.path}
                 onClick={() => setIsOpen(false)}
-                className={`hover:text-tennis-green transition-colors ${
-                  location.pathname === link.path ? 'text-tennis-green' : ''
-                }`}
+                aria-current={location.pathname === link.path ? 'page' : undefined}
+                className="py-1 text-lg font-medium aria-[current=page]:font-bold"
               >
                 {link.label}
               </Link>

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Fulshear High School",
+    "address": "9302 Charger Way, Fulshear, TX 77441",
+    "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3465.7859618014527!2d-95.88906112457809!3d29.696984575100334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864122da44368879%3A0x77018c04b5fa8ac6!2sM4W7%2BF7%2C%209302%20Charger%20Way%2C%20Fulshear%2C%20TX%2077441!5e0!3m2!1sen!2sus!4v1778820460404!5m2!1sen!2sus"
+  },
+  {
+    "name": "Tays Junior High",
+    "address": "26721 Hawk's Prairie Blvd, Katy, TX 77494",
+    "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3464.3396595560857!2d-95.82921872457645!3d29.738881575078878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864123efa45509a7%3A0x5b5a0519520e179d!2sJames%20and%20Sharon%20Tays%20Junior%20High%20School!5e0!3m2!1sen!2sus!4v1778820410860!5m2!1sen!2sus"
+  },
+  {
+    "name": "Gene Tomas High School",
+    "address": "24945 Easton Ramsey Wy, Richmond, TX 77406",
+    "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3467.2579121817894!2d-95.80946949999999!3d29.680013100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8641214ffa4786a3%3A0xee64bfbeda7c979b!2sGene%20Tomas%20High%20School!5e0!3m2!1sen!2sus!4v1788315916479!5m2!1sen!2sus"
+  }
+]

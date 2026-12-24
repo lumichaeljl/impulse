@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --card: #f4f7f0;
+  --card: #ffffff;
   --ring: #2e7d32;
   --input: #d4e0c9;
   --muted: #eaf0e4;
@@ -17,11 +17,11 @@
   --primary: #2e7d32;
   --sidebar: #eaf0e4;
   --font-mono: Source Code Pro, monospace;
-  --font-sans: Montserrat, sans-serif;
+  --font-sans: Archivo, system-ui, sans-serif;
   --secondary: #e8f5e9;
-  --background: #f4f7f0;
-  --font-serif: Merriweather, serif;
-  --foreground: #1a3a1a;
+  --background: #f6f8f3;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --foreground: #12301e;
   --destructive: #c62828;
   --sidebar-ring: #2e7d32;
   --sidebar-accent: #c8e6c9;
@@ -116,7 +116,9 @@
   --color-tennis-green: #4caf50;
   --color-tennis-green-dark: #1b5e20;
   --color-navy: var(--foreground);
-  --color-navy-light: #2d5a2d;
+  --color-navy-light: #1f4a30;
+  --color-ball: #dcf24b;
+  --color-ball-dark: #c8df2f;
   --color-surface: var(--card);
 }
 
@@ -124,6 +126,51 @@
   html {
     font-family: var(--font-sans);
   }
+
+  h1, h2 {
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tennis-green);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes rise {
+  from { transform: translateY(110%); }
+}
+
+/* Text that slides up into view; the parent needs overflow-hidden */
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+
+/* SVG line that draws itself; needs pathLength="1" strokeDasharray="1" */
+@utility draw {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: draw 0.8s ease-out both;
+  }
+}
+
+@utility btn {
+  @apply inline-block rounded-full px-6 py-3 text-center font-semibold transition-colors;
+}
+
+@utility btn-ball {
+  @apply btn bg-ball text-navy hover:bg-ball-dark;
+}
+
+@utility btn-dark {
+  @apply btn bg-navy text-white hover:bg-navy-light;
 }
 
 body {

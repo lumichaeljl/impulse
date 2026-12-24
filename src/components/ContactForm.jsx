@@ -33,14 +33,15 @@ export default function ContactForm() {
       } else {
         setStatus('error');
       }
-    } catch {
+    } catch (error) {
+      console.error('EmailJS send failed:', error);
       setStatus('error');
     }
   };
 
   if (status === 'success') {
     return (
-      <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+      <div role="status" className="rounded-lg bg-accent px-5 py-4">
         <p className="font-bold">Message sent!</p>
         <p>We'll get back to you soon.</p>
       </div>
@@ -50,7 +51,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="name" className="mb-1 block font-medium">
           Name *
         </label>
         <input
@@ -60,12 +61,12 @@ export default function ContactForm() {
           value={formData.name}
           onChange={handleChange}
           required
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tennis-green focus:border-transparent"
+          className="w-full rounded-lg border border-gray-400 bg-white px-4 py-3"
         />
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="email" className="mb-1 block font-medium">
           Email *
         </label>
         <input
@@ -75,12 +76,12 @@ export default function ContactForm() {
           value={formData.email}
           onChange={handleChange}
           required
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tennis-green focus:border-transparent"
+          className="w-full rounded-lg border border-gray-400 bg-white px-4 py-3"
         />
       </div>
 
       <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="phone" className="mb-1 block font-medium">
           Phone
         </label>
         <input
@@ -89,12 +90,12 @@ export default function ContactForm() {
           name="phone"
           value={formData.phone}
           onChange={handleChange}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tennis-green focus:border-transparent"
+          className="w-full rounded-lg border border-gray-400 bg-white px-4 py-3"
         />
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="message" className="mb-1 block font-medium">
           Message *
         </label>
         <textarea
@@ -104,20 +105,22 @@ export default function ContactForm() {
           onChange={handleChange}
           required
           rows={4}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tennis-green focus:border-transparent"
+          className="w-full rounded-lg border border-gray-400 bg-white px-4 py-3"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="w-full bg-tennis-green hover:bg-tennis-green-dark text-white py-3 rounded-lg font-semibold transition-colors disabled:opacity-50"
+        className="btn-ball w-full disabled:opacity-50"
       >
         {status === 'submitting' ? 'Sending...' : 'Send Message'}
       </button>
 
       {status === 'error' && (
-        <p className="text-red-600 text-sm">Something went wrong. Please try again.</p>
+        <p role="alert" className="text-destructive">
+          Your message didn't send. Please call <a href="tel:+16262362902" className="underline">+1 626 236-2902</a> or email <a href="mailto:hitallc20@gmail.com" className="underline">hitallc20@gmail.com</a>.
+        </p>
       )}
     </form>
   );

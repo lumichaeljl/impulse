@@ -1,41 +1,30 @@
 const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-export default function ScheduleTable({ schedule }) {
-  const scheduleByDay = {};
-  daysOfWeek.forEach(day => {
-    scheduleByDay[day] = schedule.filter(s => s.day === day);
-  });
+const levelStyles = {
+  Beginner: 'bg-ball',
+  Rallying: 'bg-accent',
+  Advanced: 'bg-navy text-white',
+};
 
+export default function ScheduleTable({ schedule }) {
   return (
-    <div>
-      <div className="overflow-x-auto">
-        <div className="grid grid-cols-7 gap-px bg-gray-300 min-w-[700px] rounded-lg overflow-hidden">
-          {daysOfWeek.map(day => {
-            const sessions = scheduleByDay[day];
-            return (
-              <div key={day} className="bg-surface min-h-[120px]">
-                <div className="bg-navy text-white text-center font-semibold px-2 py-3 text-sm">
-                  {day.slice(0, 3)}
-                </div>
-                <div className="p-2">
-                  {sessions.length === 0 ? (
-                    <p className="text-gray-400 text-xs text-center py-2">—</p>
-                  ) : (
-                    sessions.map((s, i) => (
-                      <div
-                        key={i}
-                        className="bg-tennis-green/10 text-tennis-green-dark text-xs font-medium text-center rounded px-1 py-1.5 mb-1"
-                      >
-                        {s.class}
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+    <div className="overflow-hidden rounded-2xl bg-surface shadow-sm md:grid md:grid-cols-7">
+      {daysOfWeek.map((day) => {
+        const sessions = schedule.filter((s) => s.day === day);
+        return (
+          <div key={day} className="flex items-center gap-4 border-b border-border p-4 last:border-0 md:block md:min-h-48 md:border-b-0 md:border-r md:p-3">
+            <h2 className="w-28 font-bold md:mb-4 md:w-auto md:text-sm">{day}</h2>
+            <div className="flex flex-wrap gap-2 md:flex-col">
+              {sessions.length === 0 && <p className="text-sm text-gray-500">No class</p>}
+              {sessions.map((s) => (
+                <p key={s.class} className={`rounded-lg px-3 py-2 text-sm font-semibold ${levelStyles[s.class] ?? 'bg-muted'}`}>
+                  {s.class}
+                </p>
+              ))}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

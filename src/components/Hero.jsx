@@ -1,46 +1,64 @@
 import { Link } from 'react-router-dom';
+import CourtRally from './CourtRally';
+import programsData from '../data/programs.json';
 
 export default function Hero() {
-  return (
-    <section className="bg-gradient-to-b from-navy to-navy-light text-white py-20">
-      <div className="max-w-6xl mx-auto px-4 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-          Houston Impulse Tennis Academy
-        </h1>
-        <p className="text-xl md:text-2xl text-gray-200 mb-6">
-          Build Your Game. Build Your Confidence.
-        </p>
-        
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-          <Link
-            to="/contact"
-            className="bg-tennis-green hover:bg-tennis-green-dark text-white px-8 py-3 rounded-lg font-semibold transition-colors"
-          >
-            Get Started
-          </Link>
-          <Link
-            to="/programs"
-            className="border-2 border-tennis-green text-tennis-green hover:bg-tennis-green hover:text-navy px-8 py-3 rounded-lg font-semibold transition-colors"
-          >
-            View Programs
-          </Link>
-        </div>
+  const { groupPricing, privatePricing } = programsData;
+  const [hour, , , halfHour] = privatePricing.rates;
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-          <div className="bg-navy/50 p-6 rounded-lg">
-            <h3 className="text-xl font-bold text-tennis-green mb-2">Group Lessons</h3>
-            <p className="text-gray-300">No experience needed to get started</p>
+  const offers = [
+    {
+      title: 'Group lessons',
+      text: `From $${groupPricing.plans[0].price} a month, or $${groupPricing.dropInPrice} for a single class. No experience needed to get started.`,
+    },
+    {
+      title: 'Private lessons',
+      text: `One-on-one focused training. $${hour.single} for an hour or $${halfHour.single} for half an hour.`,
+    },
+    {
+      title: 'For every player',
+      text: 'Kids, teens, and adults welcome, from first racket to competitive play.',
+    },
+  ];
+
+  return (
+    <>
+      <section className="bg-navy text-white">
+        <div className="max-w-6xl mx-auto px-5 py-12 grid items-center gap-10 md:py-20 lg:grid-cols-[auto_1fr]">
+          <div>
+            <h1 className="font-extrabold">
+              <span className="block overflow-hidden text-[2.6rem] leading-none uppercase md:text-7xl">
+                <span className="rise block">Build your</span>
+              </span>{' '}
+              <span className="block overflow-hidden text-8xl leading-[1.05] uppercase text-ball md:text-[11rem]">
+                <span className="rise block font-semibold italic [animation-delay:150ms] [font-family:var(--font-serif)]">Game.</span>
+              </span>{' '}
+              <span className="mt-3 block overflow-hidden text-2xl leading-tight font-bold md:text-4xl">
+                <span className="rise block [animation-delay:400ms]">Build your confidence.</span>
+              </span>
+            </h1>
+            <p className="mt-6 max-w-md text-lg text-white/80">
+              Houston Impulse Tennis Academy teaches small groups and private lessons in Fulshear, Katy, and Richmond.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn-ball">Get started</Link>
+              <Link to="/programs" className="btn border border-white/40 hover:bg-white/10">View programs</Link>
+            </div>
           </div>
-          <div className="bg-navy/50 p-6 rounded-lg">
-            <h3 className="text-xl font-bold text-tennis-green mb-2">Private Lessons</h3>
-            <p className="text-gray-300">One-on-one focused training</p>
-          </div>
-          <div className="bg-navy/50 p-6 rounded-lg">
-            <h3 className="text-xl font-bold text-tennis-green mb-2">For Every Player</h3>
-            <p className="text-gray-300">Kids, teens, and adults welcome</p>
-          </div>
+          <CourtRally className="w-full max-w-xl" />
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="bg-surface">
+        <div className="max-w-6xl mx-auto px-5 py-12 grid gap-8 md:grid-cols-3">
+          {offers.map((offer) => (
+            <div key={offer.title} className="border-t-4 border-ball pt-4">
+              <h2 className="text-xl font-bold">{offer.title}</h2>
+              <p className="mt-2 text-gray-600">{offer.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
